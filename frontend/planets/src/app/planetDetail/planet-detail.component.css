@@ -1,0 +1,453 @@
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f8fafc;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+.planet-card {
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header-row h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* =====================================================
+   DETAILS
+===================================================== */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-row span:first-child {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.detail-row span:last-child {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.edit-btn {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.save-btn {
+  border: none;
+  background: #22c55e;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #16a34a;
+}
+
+.cancel-btn {
+  border: 1px solid #d1d5db;
+  background: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #f8fafc;
+}
+
+/* =====================================================
+   SATELLITE TABLE
+===================================================== */
+.satellite-heading {
+  margin-top: 32px;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.satellite-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.satellite-table th {
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 14px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.satellite-table td {
+  padding: 14px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.satellite-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =====================================================
+   LINKS
+===================================================== */
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   ERROR
+===================================================== */
+.error-state {
+  text-align: center;
+}
+
+.error-state p {
+  color: #dc2626;
+}
+
+/* =====================================================
+   MODAL BACKDROP
+===================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+.modal-content {
+  width: 700px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  animation: modalIn 0.2s ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #e2e8f0;
+}
+
+/* =====================================================
+   FORM
+===================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group select {
+  height: 46px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* =====================================================
+   READ ONLY FIELDS
+===================================================== */
+.form-group input:disabled,
+.form-group select:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+}
+
+/* =====================================================
+   ERROR MESSAGES
+===================================================== */
+.error-message {
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* =====================================================
+   READONLY MESSAGE
+===================================================== */
+.readonly-message {
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+/* =====================================================
+   MODAL ACTIONS
+===================================================== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* =====================================================
+   SATELLITE SECTION
+===================================================== */
+.satellite-section {
+  margin-top: 10px;
+}
+
+.section-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.satellite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.satellite-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.satellite-card:hover {
+  background: #f1f5f9;
+}
+
+.satellite-fields {
+  display: flex;
+  gap: 40px;
+  flex: 1;
+}
+
+.satellite-card input {
+  flex: 1;
+  height: 42px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.remove-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.remove-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.satellite-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.editable-message {
+  color: #16a34a;
+  font-size: 12px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 768px) {
+  .planet-card {
+    padding: 20px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .modal-header h2 {
+    font-size: 22px;
+  }
+
+  .satellite-table th,
+  .satellite-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .satellite-fields {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .satellite-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

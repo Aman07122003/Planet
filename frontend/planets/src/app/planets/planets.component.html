@@ -1,0 +1,88 @@
+<section class="planet-list-section">
+
+  <div class="header">
+
+    <h2>Planet Table</h2>
+
+    <div class="search-container">
+
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search planets..."
+        [(ngModel)]="searchText"
+      />
+
+      <select
+        class="search-dropdown"
+        [(ngModel)]="selectedComposition">
+
+        <option [ngValue]="null">All</option>
+        <option [ngValue]="'SOLID'">SOLID</option>
+        <option [ngValue]="'LIQUID'">LIQUID</option>
+        <option [ngValue]="'GAS'">GAS</option>
+
+      </select>
+
+      <button class="search-btn" (click)="onSearch()">
+        Search
+      </button>
+
+    </div>
+
+    <!-- ALWAYS visible -->
+    <button class="add-planet-btn" (click)="openForm()">
+      Add Planet
+    </button>
+
+  </div>
+
+  <!-- LOADING ONLY -->
+  <div *ngIf="loading" class="loading">
+    <p>Loading planets...</p>
+  </div>
+
+  <!-- TABLE ALWAYS RENDERED (even if empty) -->
+  <div class="table-container">
+
+    <table class="planet-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Composition</th>
+          <th>Distance (km)</th>
+          <th>Satellite Count</th>
+          <th>Satellites</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let planet of planets()">
+          <td>{{ planet.number }}</td>
+
+          <td>
+            <a [routerLink]="['/planets', planet.number]">
+              {{ planet.name }}
+            </a>
+          </td>
+
+          <td>{{ planet.planetComposition }}</td>
+          <td>{{ planet.averageDistanceFromStar }}</td>
+          <td>{{ planet.satelliteCount }}</td>
+
+          <td>
+            {{ planet.satellites?.map(s => s.name)?.join(', ') || '—' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</section>
+
+<app-planet-form
+  *ngIf="showPlanetForm"
+  (close)="closeForm()">
+</app-planet-form>

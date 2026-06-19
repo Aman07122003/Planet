@@ -1,0 +1,121 @@
+<div class="backdrop">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>Add Planet</h2>
+
+      <button
+        class="icon-btn"
+        type="button"
+        (click)="closeModal()">
+        ✕
+      </button>
+    </div>
+
+    <form [formGroup]="planetForm" (ngSubmit)="savePlanet()">
+
+      <div class="planet-grid">
+
+        <div class="form-group">
+          <label>Planet Number</label>
+          <input type="number" formControlName="number" placeholder="e.g. 9">
+        </div>
+
+        <div class="form-group">
+          <label>Planet Name</label>
+          <input type="text" formControlName="name" placeholder="e.g. Pluto">
+        </div>
+
+        <div class="form-group">
+          <label>Composition</label>
+
+          <select formControlName="planetComposition">
+            <option value="">Select composition</option>
+            <option value="SOLID">SOLID</option>
+            <option value="LIQUID">LIQUID</option>
+            <option value="GAS">GAS</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Distance From Star (million km)</label>
+          <input type="number" formControlName="averageDistanceFromStar" placeholder="e.g. 5906">
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="satellite-header">
+        <div>
+          <h3>Satellites</h3>
+          <p>Add one or more satellites for this planet</p>
+        </div>
+
+        <button
+          type="button"
+          class="add-btn"
+          (click)="addSatellite()">
+          + Add Satellite
+        </button>
+      </div>
+
+      <div formArrayName="satellites">
+
+        <div
+            class="satellite-card"
+            *ngFor="let satellite of satellites.controls; let i = index"
+            [formGroupName]="i">
+
+            <div class="form-group">
+            <label>Satellite Name</label>
+
+            <input
+                type="text"
+                formControlName="name"
+                placeholder="e.g. Moon">
+            </div>
+
+            <div class="form-group">
+            <label>Distance From Planet (km)</label>
+
+            <input
+                type="number"
+                formControlName="averageDistanceFromPlanet"
+                placeholder="e.g. 384400">
+            </div>
+
+            <button
+            type="button"
+            class="remove-btn"
+            (click)="removeSatellite(i)">
+            Remove Satellite
+            </button>
+
+        </div>
+
+        </div>
+
+      <div class="button-group">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn">
+          Save Planet
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

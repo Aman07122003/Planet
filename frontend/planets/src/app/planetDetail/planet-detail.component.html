@@ -1,0 +1,299 @@
+<div class="page-container">
+
+  <section *ngIf="loading()" class="planet-card">
+    <p>Loading planet details...</p>
+  </section>
+
+  <section
+    *ngIf="!loading() && error()"
+    class="planet-card error-state">
+
+    <h2>Error</h2>
+    <p>{{ error() }}</p>
+
+    <a [routerLink]="['/']" class="back-link">
+      Return to planet list
+    </a>
+  </section>
+
+  <section
+    *ngIf="!loading() && planet()"
+    class="planet-card">
+
+    <div class="header-row">
+      <h2>{{ planet()?.name }} ({{ planet()?.number }})</h2>
+
+      <button
+        type="button"
+        class="edit-btn"
+        (click)="editPlanet()">
+        Edit
+      </button>
+    </div>
+
+    <div class="detail-row">
+      <span>Composition</span>
+      <span>{{ planet()?.planetComposition }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span>Distance from star</span>
+      <span>{{ planet()?.averageDistanceFromStar }} million km</span>
+    </div>
+
+    <div class="detail-row">
+      <span>Satellite count</span>
+      <span>{{ planet()?.satelliteCount }}</span>
+    </div>
+
+    <div *ngIf="planet()?.satellites?.length; else noSatellites">
+
+      <h3 class="satellite-heading">Satellites</h3>
+
+      <div class="table-container">
+        <table class="satellite-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Distance From Planet (km)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let satellite of planet()?.satellites">
+              <td>{{ satellite.name }}</td>
+              <td>{{ satellite.averageDistanceFromPlanet }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <ng-template #noSatellites>
+      <p>No satellites available.</p>
+    </ng-template>
+
+    <a [routerLink]="['/']" class="back-link">
+      Back to planet list
+    </a>
+
+  </section>
+
+  <!-- Edit Planet Modal -->
+
+  <div
+    *ngIf="showEditModal()"
+    class="modal-overlay">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h2>Edit Planet</h2>
+
+        <button
+          type="button"
+          class="close-btn"
+          (click)="closeEditModal()">
+          ✕
+        </button>
+
+      </div>
+
+      <form [formGroup]="form">
+
+        <!-- Planet Number -->
+
+        <div class="form-group">
+
+          <label for="number">
+            Planet Number
+          </label>
+
+          <input
+            id="number"
+            type="number"
+            formControlName="number">
+
+        </div>
+
+        <!-- Name -->
+
+        <div class="form-group">
+
+          <label for="name">
+            Name
+          </label>
+
+          <input
+            id="name"
+            type="text"
+            formControlName="name">
+
+          <small
+            class="error-message"
+            *ngIf="
+              form.get('name')?.touched &&
+              form.get('name')?.hasError('required')
+            ">
+            Name is required
+          </small>
+
+        </div>
+
+        <!-- Composition -->
+
+        <div class="form-group">
+
+          <label for="composition">
+            Composition
+          </label>
+
+          <select
+            id="composition"
+            formControlName="planetComposition">
+
+            <option value="SOLID">
+              SOLID
+            </option>
+
+            <option value="GAS">
+              GAS
+            </option>
+
+            <option value="LIQUID">
+              LIQUID
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Distance -->
+
+        <div class="form-group">
+
+          <label for="distance">
+            Distance From Star (million km)
+          </label>
+
+          <input
+            id="distance"
+            type="number"
+            formControlName="averageDistanceFromStar">
+
+          <small
+            class="error-message"
+            *ngIf="
+              form.get('averageDistanceFromStar')?.touched &&
+              form.get('averageDistanceFromStar')?.hasError('required')
+            ">
+            Distance is required
+          </small>
+
+          <small
+            class="error-message"
+            *ngIf="
+              form.get('averageDistanceFromStar')?.touched &&
+              form.get('averageDistanceFromStar')?.hasError('min')
+            ">
+            Distance must be greater than 0
+          </small>
+
+        </div>
+
+        <!-- Satellite Count -->
+
+        <div class="form-group">
+
+          <label>
+            Satellite Count
+          </label>
+
+          <input
+            type="number"
+            [value]="planet()?.satelliteCount"
+            disabled>
+
+        </div>
+
+        <!-- Satellites -->
+
+        <div class="form-group satellite-section">
+
+          <label class="section-label">
+            Satellites
+          </label>
+
+          <div formArrayName="satellites" class="satellite-list">
+
+            <div
+              *ngFor="let satellite of satellites.controls; let i = index"
+              [formGroupName]="i"
+              class="satellite-card">
+
+              <div class="satellite-fields">
+
+                <input
+                  type="text"
+                  placeholder="Satellite name"
+                  formControlName="name">
+
+                <input
+                  type="number"
+                  placeholder="Distance (km)"
+                  formControlName="averageDistanceFromPlanet">
+
+              </div>
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removeSatellite(i)">
+                Remove
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="satellite-actions">
+
+            <button
+              *ngIf="planet()?.editableFields?.['satellites']"
+              type="button"
+              class="add-btn"
+              (click)="addSatellite()">
+              + Add Satellite
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="save()">
+            Save
+          </button>
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeEditModal()">
+            Cancel
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
